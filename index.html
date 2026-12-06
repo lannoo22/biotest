@@ -20,7 +20,7 @@
 <button class="mode" onclick="setup('random')"><div class="ico">🔀</div><b>Случайный вариант</b><span>Собери тест по темам и количеству вопросов</span></button>
 <button class="mode" onclick="setup('go')"><div class="ico">📱</div><b>В пути</b><span>Короткие вопросы без тетради и долгих расчётов</span></button></div>
 <div class="panel"><div class="topline"><div><b>Банк заданий</b><div class="muted" id="bankNameLabel" style="font-size:14px">Загрузка банка…</div></div><span class="tag" id="bankCount">Загрузка…</span></div><p class="muted" style="margin-bottom:0">Это первая объединённая версия. Новые годы и варианты можно будет добавлять в тот же банк.</p></div><div class="panel"><div class="topline"><div><b>Мои результаты</b><div class="muted" style="font-size:14px">История твоих тестирований</div></div><div class="actions"><button class="secondary" onclick="openAttemptHistory()">История результатов</button><button class="secondary" onclick="openStudentStats()">Моя статистика</button><button class="secondary" onclick="openErrorBank()">Банк ошибок</button></div></div></div></section>
-<section id="teacherPanel" class="panel hidden"><div class="topline"><div><h2>Панель учителя</h2><p class="muted" style="margin:4px 0 0">Импорт экзаменационных вариантов в черновики банка.</p></div><button class="ghost" onclick="goHome()">← На главную</button></div><div style="margin-top:18px"><label for="teacherJsonFile">JSON-файл варианта</label><input id="teacherJsonFile" type="file" accept=".json,application/json" style="display:block;width:100%;margin:7px 0 12px"><div class="actions"><button class="secondary" type="button" onclick="previewTeacherImport()">Проверить файл</button><button class="primary" id="teacherImportBtn" type="button" onclick="runTeacherImport()" disabled>Импортировать как черновик</button></div><p id="teacherImportStatus" class="muted" role="status" aria-live="polite">Выбери JSON-файл и нажми «Проверить файл».</p><div id="teacherImportPreview"></div></div></section>
+<section id="teacherPanel" class="panel hidden"><div class="topline"><div><h2>Панель учителя</h2><p class="muted" style="margin:4px 0 0">Импорт экзаменационных вариантов в черновики банка.</p></div><button class="ghost" onclick="goHome()">← На главную</button></div><div style="margin-top:18px"><label for="teacherJsonFile">JSON-файлы вариантов (можно выбрать сразу несколько)</label><input id="teacherJsonFile" type="file" accept=".json,application/json" multiple style="display:block;width:100%;margin:7px 0 12px"><div class="muted" style="font-size:13px;margin:-4px 0 12px">Выдели несколько JSON-файлов через Ctrl или Shift. Каждый файл должен содержать один уже структурированный вариант: dataset, questions, ключи и тексты заданий. Черновые OCR-файлы пока не подходят.</div><div class="actions"><button class="secondary" type="button" onclick="previewTeacherImport()">Проверить выбранные файлы</button><button class="primary" id="teacherImportBtn" type="button" onclick="runTeacherImport()" disabled>Импортировать варианты</button></div><p id="teacherImportStatus" class="muted" role="status" aria-live="polite">Выбери один или несколько JSON-файлов и нажми «Проверить выбранные файлы».</p><div id="teacherImportPreview"></div></div></section>
 <section id="setup" class="panel hidden"><div class="topline"><h2 id="setupTitle">Настройка тренировки</h2><button class="ghost" onclick="goHome()">← Назад</button></div><div class="controls" style="margin-top:18px"><div class="field"><label>Количество вопросов</label><select id="count"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>38</option></select></div><div class="field"><label>Тема</label><select id="topic"><option value="all">Все темы</option></select></div><div class="field"><label>Часть</label><select id="part"><option value="all">А и Б</option><option value="A">Только А</option><option value="B">Только Б</option></select></div><div class="field hidden" id="teacherBankField"><label for="teacherBankSelect">Экзаменационный вариант (только учителю)</label><select id="teacherBankSelect"></select></div></div><p class="muted" id="setupNote" style="font-size:14px"></p><button class="primary" onclick="startConfigured()">Начать тренировку</button></section>
 <section id="quiz" class="quiz hidden"><div class="topline"><div><span class="tag" id="modeTag"></span><div class="muted" id="qCounter" style="margin-top:5px"></div></div><button class="ghost" onclick="finishAttempt()">Завершить</button></div><div class="progress"><div id="bar"></div></div><div class="stats"><span id="scoreLive">Верно: 0</span><span id="topicLabel"></span></div><div class="qtitle" id="question"></div><div class="details hidden" id="details"></div><img class="qimage hidden" id="qimage"><div id="answerArea"></div><div class="feedback hidden" id="feedback"></div><div class="actions"><button class="primary" id="checkBtn" onclick="checkAnswer()">Проверить</button><button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Следующий вопрос →</button></div></section>
 <section id="result" class="panel hidden"><div class="topline"><h2>Тренировка завершена!</h2><span class="tag">Результат</span></div><div style="font-size:42px;font-weight:800;color:var(--green);margin:14px 0" id="resultScore">0/0</div><p id="resultText" class="muted"></p><div class="actions"><button class="primary" onclick="goHome()">На главную</button><button class="secondary" onclick="repeatMode()">Повторить</button><button class="secondary" onclick="openAttemptHistory()">История результатов</button></div></section><section id="history" class="panel hidden"><div class="topline"><h2>История результатов</h2><button class="ghost" onclick="goHome()">← На главную</button></div><p id="historyMessage" class="muted">Загрузка истории…</p><div id="historyList"></div></section><section id="errorBank" class="panel hidden"><div class="topline"><h2>Банк ошибок</h2><button class="ghost" onclick="goHome()">← На главную</button></div><p id="errorBankMessage" class="muted">Загружаем неправильные ответы…</p><div id="errorBankList"></div><div class="actions"><button class="primary hidden" id="startErrorTestBtn" onclick="startErrorTest()">Пройти тест по ошибкам</button></div></section><section id="studentStats" class="panel hidden"><div class="topline"><h2>Моя статистика</h2><button class="ghost" onclick="goHome()">← На главную</button></div><p id="statsMessage" class="muted">Загрузка статистики…</p><div id="statsContent"></div></section><div class="footer">BioTest · Пилотная версия · Ключи части Б перенесены из таблицы ответов сборника</div></main>
@@ -210,66 +210,104 @@ function openTeacherPanel(){
   show('teacherPanel');
 }
 function validateTeacherDataset(d){
-  if(!d||typeof d!=='object'||!Array.isArray(d.questions))throw new Error('В JSON не найден массив questions.');
-  if(!/^ЦТ\/ЦЭ 2025\s*[·-]\s*Вариант 2$/i.test(String(d.dataset||'')))throw new Error('Ожидается набор «ЦТ/ЦЭ 2025 · Вариант 2».');
-  if(d.questions.length!==38)throw new Error('Ожидается ровно 38 заданий, найдено: '+d.questions.length+'.');
-  const ids=new Set();
+  if(!d||typeof d!=='object'||!Array.isArray(d.questions)||!d.questions.length)throw new Error('В JSON не найден непустой массив questions.');
+  const dataset=String(d.dataset||'').trim();
+  const meta=dataset.match(/^(ЦТ\/ЦЭ|ЦТ|ЦЭ)\s*(\d{4})\s*[·-]\s*Вариант\s*(\d+)$/i);
+  if(!meta)throw new Error('Не удалось определить год и номер варианта из поля dataset: '+(dataset||'поле пустое')+'. Ожидается, например, «ЦТ/ЦЭ 2025 · Вариант 2».');
+  const examLabel=meta[1].toUpperCase(),year=Number(meta[2]),variant=Number(meta[3]);
+  const ids=new Set(),positions=new Set();
   for(const q of d.questions){
     if(!q.id||ids.has(q.id))throw new Error('Пустой или повторяющийся id задания.'); ids.add(q.id);
     if(!q.source||!['A','B'].includes(q.source.part)||!Number.isInteger(q.source.number))throw new Error('Некорректные source/part/number у '+q.id+'.');
     if(!q.question||!q.type||q.correct_answer===undefined)throw new Error('Не хватает текста, типа или ответа у '+q.id+'.');
+    const pos=q.source.part+q.source.number;if(positions.has(pos))throw new Error('Повторяется номер задания '+pos+'.');positions.add(pos);
+    if(q.source.year!==undefined&&Number(q.source.year)!==year)throw new Error('Год в source не совпадает с dataset у '+q.id+'.');
+    if(q.source.variant!==undefined&&Number(q.source.variant)!==variant)throw new Error('Номер варианта в source не совпадает с dataset у '+q.id+'.');
     if(q.source.part==='A'&&(!Array.isArray(q.options)||q.options.length<2))throw new Error('У задания '+q.id+' отсутствуют варианты ответа.');
+    if(q.image?.required&&!q.image?.dataUrl)throw new Error('У задания '+q.id+' отсутствует обязательная иллюстрация.');
   }
   const a=d.questions.filter(q=>q.source.part==='A').length,b=d.questions.filter(q=>q.source.part==='B').length;
-  if(a!==16||b!==22)throw new Error(`Неверная структура: часть А — ${a}, часть Б — ${b}; ожидалось 16 и 22.`);
-  return {a,b};
+  if(!a||!b)throw new Error('В файле должны присутствовать задания обеих частей — А и Б.');
+  const displayExam=examLabel==='ЦТ/ЦЭ'?'ЦТ':examLabel;
+  const name=displayExam+' '+year+' · вариант '+variant;
+  return {a,b,year,variant,exam:examLabel,name,total:d.questions.length,options:d.questions.reduce((n,q)=>n+(q.options||[]).length,0),images:d.questions.filter(q=>q.image?.dataUrl).length};
 }
 async function previewTeacherImport(){
   if(currentUserRole!=='teacher'){alert('Доступ разрешён только учителю.');return;}
-  const file=$('teacherJsonFile').files?.[0];
-  if(!file){$('teacherImportStatus').textContent='Сначала выбери JSON-файл.';return;}
+  const files=Array.from($('teacherJsonFile').files||[]);
+  if(!files.length){$('teacherImportStatus').textContent='Сначала выбери один или несколько JSON-файлов.';return;}
   $('teacherImportBtn').disabled=true;teacherImportData=null;$('teacherImportPreview').innerHTML='';
   try{
-    const d=JSON.parse(await file.text());const counts=validateTeacherDataset(d);
-    teacherImportData=d;
-    const imageCount=d.questions.filter(q=>q.image?.dataUrl).length;
-    $('teacherImportPreview').innerHTML=`<div class="stat-grid"><div class="stat-card"><div class="stat-value">${d.questions.length}</div><div class="stat-label">Всего заданий</div></div><div class="stat-card"><div class="stat-value">${counts.a}</div><div class="stat-label">Часть А</div></div><div class="stat-card"><div class="stat-value">${counts.b}</div><div class="stat-label">Часть Б</div></div></div><p><b>${esc(d.dataset)}</b><br><span class="muted">Иллюстраций в файле: ${imageCount}. На этом этапе будут импортированы тексты, варианты и ключи; изображения пока останутся в JSON и не попадут в хранилище.</span></p>`;
-    $('teacherImportStatus').textContent='Проверка пройдена. Импорт создаст новый черновик; опубликованные варианты не изменятся.';
-    $('teacherImportBtn').disabled=false;
+    const datasets=[],allIds=new Set(),bankNames=new Set();
+    for(const file of files){
+      let d;try{d=JSON.parse(await file.text());}catch(e){throw new Error(file.name+': файл не является корректным JSON.');}
+      const c=validateTeacherDataset(d);
+      if(bankNames.has(c.name))throw new Error('В выбранных файлах дважды встречается '+c.name+'.');bankNames.add(c.name);
+      for(const q of d.questions){if(allIds.has(q.id))throw new Error('ID задания '+q.id+' повторяется в разных файлах.');allIds.add(q.id);}
+      datasets.push({data:d,counts:c,fileName:file.name});
+    }
+    teacherImportData=datasets;
+    const totalQ=datasets.reduce((n,x)=>n+x.counts.total,0),totalOpt=datasets.reduce((n,x)=>n+x.counts.options,0),totalImages=datasets.reduce((n,x)=>n+x.counts.images,0);
+    const rows=datasets.map(x=>`<tr><td style="padding:8px;border-bottom:1px solid var(--line)">${esc(x.counts.name)}</td><td style="padding:8px;border-bottom:1px solid var(--line)">${x.counts.total}</td><td style="padding:8px;border-bottom:1px solid var(--line)">${x.counts.a}</td><td style="padding:8px;border-bottom:1px solid var(--line)">${x.counts.b}</td><td style="padding:8px;border-bottom:1px solid var(--line)">${x.counts.images}</td></tr>`).join('');
+    $('teacherImportPreview').innerHTML=`<div class="stat-grid"><div class="stat-card"><div class="stat-value">${datasets.length}</div><div class="stat-label">Вариантов</div></div><div class="stat-card"><div class="stat-value">${totalQ}</div><div class="stat-label">Всего заданий</div></div><div class="stat-card"><div class="stat-value">${totalOpt}</div><div class="stat-label">Вариантов ответа</div></div></div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:8px">Банк</th><th>Заданий</th><th>А</th><th>Б</th><th>Иллюстраций</th></tr></thead><tbody>${rows}</tbody></table></div><p class="muted" style="font-size:13px">Проверка пройдена. Все ${datasets.length} банков будут созданы как черновики. Иллюстрации (${totalImages}) также будут загружены в Supabase Storage.</p>`;
+    $('teacherImportStatus').textContent='Проверка пройдена. Можно импортировать '+datasets.length+' вариантов.';
+    $('teacherImportBtn').textContent='Импортировать '+datasets.length+' черновиков';$('teacherImportBtn').disabled=false;
   }catch(e){$('teacherImportStatus').textContent='Ошибка проверки: '+(e.message||e);}
 }
 async function runTeacherImport(){
-  if(currentUserRole!=='teacher'||!teacherImportData){alert('Сначала проверь JSON-файл под аккаунтом учителя.');return;}
-  const d=teacherImportData,btn=$('teacherImportBtn');btn.disabled=true;
-  $('teacherImportStatus').textContent='Проверяем права и наличие варианта…';
+  if(currentUserRole!=='teacher'||!Array.isArray(teacherImportData)||!teacherImportData.length){alert('Сначала проверь выбранные JSON-файлы под аккаунтом учителя.');return;}
+  const datasets=teacherImportData,btn=$('teacherImportBtn');btn.disabled=true;
+  const imported=[];let currentName='';
   try{
+    $('teacherImportStatus').textContent='Проверяем права учителя и отсутствие существующих банков…';
     const {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user)throw new Error('Не удалось определить пользователя.');
     const {data:profile,error:profileError}=await supabaseClient.from('profiles').select('role').eq('id',user.id).maybeSingle();
     if(profileError||profile?.role!=='teacher')throw new Error('Роль teacher не подтверждена базой данных.');
-    const bankName='ЦТ 2025 · вариант 2';
-    const {data:existing,error:existingError}=await supabaseClient.from('question_banks').select('id,status').eq('name',bankName).maybeSingle();
-    if(existingError)throw existingError;
-    if(existing)throw new Error('Банк «'+bankName+'» уже существует (статус: '+existing.status+'). Повторный импорт остановлен, чтобы не создать дубликаты.');
-    const {data:bankRow,error:bankError}=await supabaseClient.from('question_banks').insert({name:bankName,exam:'ЦТ/ЦЭ',year:2025,variant:2,status:'draft'}).select('id').single();
-    if(bankError)throw bankError;
-    const bankId=bankRow.id;
-    const questionRows=d.questions.map(q=>({
-      id:q.id,bank_id:bankId,part:q.source.part,number:q.source.number,question_type:(q.type==='numeric'?'sequence':q.type),
-      prompt:q.question,details:q.details||null,topic:q.topic||'Требует тематической разметки',
-      subtopic:q.subtopic||'Не размечено',explanation:q.explanation||null,
-      source_page:q.source.pdf_page||null,mobile_suitable:false,review_status:'pending'
-    }));
-    const {error:qError}=await supabaseClient.from('questions').insert(questionRows);if(qError)throw qError;
-    const optionRows=d.questions.flatMap(q=>(q.options||[]).map((o,i)=>({question_id:q.id,option_key:String(o.id??i+1),option_text:o.text,sort_order:i+1})));
-    if(optionRows.length){const {error:oError}=await supabaseClient.from('question_options').insert(optionRows);if(oError)throw oError;}
-    const answerRows=d.questions.map(q=>({question_id:q.id,correct_answer:q.correct_answer}));
-    const {error:aError}=await supabaseClient.from('answer_keys').insert(answerRows);if(aError)throw aError;
-    $('teacherImportStatus').textContent='Импорт завершён: 38 заданий, '+optionRows.length+' вариантов ответа и 38 ключей. Банк сохранён как черновик и не виден ученикам.';
-    $('teacherImportPreview').innerHTML+='<p class="good"><b>Черновик создан.</b> Перед публикацией нужно отдельно загрузить иллюстрации и проверить задания.</p>';
-    teacherImportData=null;$('teacherJsonFile').value='';
+    for(const item of datasets){
+      const {data:existing,error:existingError}=await supabaseClient.from('question_banks').select('id,status').eq('name',item.counts.name).maybeSingle();
+      if(existingError)throw existingError;
+      if(existing)throw new Error('Банк «'+item.counts.name+'» уже существует (статус: '+existing.status+'). Ничего из выбранного набора ещё не импортировано.');
+    }
+    for(let index=0;index<datasets.length;index++){
+      const {data:d,counts:c}=datasets[index];currentName=c.name;
+      $('teacherImportStatus').textContent=`Импорт ${index+1} из ${datasets.length}: ${c.name}…`;
+      const {data:bankRow,error:bankError}=await supabaseClient.from('question_banks').insert({name:c.name,exam:c.exam,year:c.year,variant:c.variant,status:'draft'}).select('id').single();
+      if(bankError)throw new Error(c.name+': '+bankError.message);
+      const bankId=bankRow.id;
+      const questionRows=d.questions.map(q=>({
+        id:q.id,bank_id:bankId,part:q.source.part,number:q.source.number,question_type:(q.type==='numeric'?'sequence':q.type),
+        prompt:q.question,details:q.details||null,topic:q.topic||'Требует тематической разметки',
+        subtopic:q.subtopic||'Не размечено',explanation:q.explanation||null,
+        source_page:q.source.pdf_page||null,mobile_suitable:false,review_status:'pending'
+      }));
+      const {error:qError}=await supabaseClient.from('questions').insert(questionRows);if(qError)throw new Error(c.name+' — вопросы: '+qError.message);
+      const optionRows=d.questions.flatMap(q=>(q.options||[]).map((o,i)=>({question_id:q.id,option_key:String(o.id??i+1),option_text:o.text,sort_order:i+1})));
+      if(optionRows.length){const {error:oError}=await supabaseClient.from('question_options').insert(optionRows);if(oError)throw new Error(c.name+' — варианты ответов: '+oError.message);}
+      const answerRows=d.questions.map(q=>({question_id:q.id,correct_answer:q.correct_answer}));
+      const {error:aError}=await supabaseClient.from('answer_keys').insert(answerRows);if(aError)throw new Error(c.name+' — ключи: '+aError.message);
+      const imageRows=[];
+      for(const q of d.questions){
+        if(!q.image?.dataUrl)continue;
+        const match=String(q.image.dataUrl).match(/^data:([^;,]+);base64,/);
+        if(!match)throw new Error(c.name+' — неверный формат изображения у '+q.id+'.');
+        const mime=match[1],ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[mime]||'png';
+        const blob=await (await fetch(q.image.dataUrl)).blob();
+        const storagePath=`ct${c.year}-v${c.variant}/${q.id}.${ext}`;
+        const {error:uploadError}=await supabaseClient.storage.from('question-assets').upload(storagePath,blob,{contentType:mime,upsert:false});
+        if(uploadError)throw new Error(c.name+' — загрузка изображения '+q.id+': '+uploadError.message);
+        imageRows.push({question_id:q.id,storage_path:storagePath,alt_text:q.image.alt||('Иллюстрация к заданию '+q.id)});
+      }
+      if(imageRows.length){const {error:assetError}=await supabaseClient.from('question_assets').insert(imageRows);if(assetError)throw new Error(c.name+' — сохранение ссылок на изображения: '+assetError.message);}
+      imported.push({name:c.name,questions:c.total,options:optionRows.length,images:imageRows.length});
+    }
+    const totalQuestions=imported.reduce((n,x)=>n+x.questions,0),totalOptions=imported.reduce((n,x)=>n+x.options,0);
+    $('teacherImportStatus').textContent=`Импорт завершён: ${imported.length} вариантов, ${totalQuestions} заданий, ${totalOptions} вариантов ответа и ${totalQuestions} ключей. Все банки сохранены как черновики.`;
+    $('teacherImportPreview').innerHTML+=`<p class="good"><b>Готово!</b> Созданы черновики: ${imported.map(x=>esc(x.name)).join('; ')}. Задания, ключи и иллюстрации загружены. Перед публикацией проверь содержимое вариантов.</p>`;
+    teacherImportData=null;$('teacherJsonFile').value='';$('teacherImportBtn').textContent='Импортировать варианты';
   }catch(e){
-    console.error('Teacher import failed:',e);
-    $('teacherImportStatus').textContent='Импорт остановлен: '+(e.message||e)+'. Если банк успел создаться, проверь его в Supabase перед повторной попыткой.';
+    console.error('Teacher bulk import failed:',e);
+    const done=imported.length?` Уже успешно импортировано: ${imported.map(x=>x.name).join('; ')}.`:'';
+    $('teacherImportStatus').textContent='Импорт остановлен'+(currentName?' на «'+currentName+'»':'')+': '+(e.message||e)+done+' Проверь Supabase перед повторным запуском — при ошибке посреди одного варианта он может остаться неполным.';
   }finally{btn.disabled=true;}
 }
 function setup(m){
