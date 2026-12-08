@@ -275,7 +275,7 @@ async function runTeacherImport(){
       if(bankError)throw new Error(c.name+': '+bankError.message);
       const bankId=bankRow.id;
       const questionRows=d.questions.map(q=>({
-        id:q.id,bank_id:bankId,part:q.source.part,number:q.source.number,question_type:(q.type==='numeric'?'sequence':q.type),
+        id:q.id,bank_id:bankId,part:q.source.part,number:q.source.number,question_type:({single_choice:'single_choice',multiple_choice:'multiple_choice',sequence:'sequence',matching:'matching',numeric:'numeric',number:'numeric',text:'text'}[String(q.type||'').toLowerCase()]||String(q.type||'')),
         prompt:q.question,details:q.details||null,topic:q.topic||'Требует тематической разметки',
         subtopic:q.subtopic||'Не размечено',explanation:q.explanation||null,
         source_page:q.source.pdf_page||null,mobile_suitable:false,review_status:'pending'
