@@ -129,6 +129,11 @@ function repeatMode(){if(lastMode==='errors'){openErrorBank();return}setup(lastM
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function mapQuestionType(t){return ({single_choice:'single',multiple_choice:'multi',sequence:'sequence',matching:'matching',numeric:'number',text:'number'})[t]||'number'}
+function cleanQuestionDetails(value){
+  return String(value||'')
+    .replace(/Иллюстрация из исходного PDF не встроена;\s*требуется добавить изображение\.?/gi,'')
+    .trim();
+}
 async function loadQuestionsForBank(bankId){
   const {data:bankRow,error:bankError}=await supabaseClient
     .from('question_banks').select('id,name,status').eq('id',bankId).maybeSingle();
@@ -365,7 +370,8 @@ function render(){
   $('qCounter').textContent=`Задание ${idx+1} из ${pool.length} · ${q.part}${q.num}`;
   $('bar').style.width=(idx/pool.length*100)+'%';$('scoreLive').textContent='Верно: '+correct;
   $('topicLabel').textContent=q.topic||'';$('question').textContent=q.prompt;
-  $('details').textContent=q.details||'';$('details').classList.toggle('hidden',!q.details);
+  const visibleDetails=cleanQuestionDetails(q.details);
+  $('details').textContent=visibleDetails;$('details').classList.toggle('hidden',!visibleDetails);
   $('qimage').src=q.image||'';$('qimage').classList.toggle('hidden',!q.image);
   $('feedback').classList.add('hidden');$('checkBtn').classList.remove('hidden');$('nextBtn').classList.add('hidden');
   let area=$('answerArea');area.innerHTML='';
