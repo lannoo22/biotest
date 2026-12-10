@@ -21,7 +21,7 @@
 <button class="mode" onclick="setup('go')"><div class="ico">📱</div><b>В пути</b><span>Короткие вопросы без тетради и долгих расчётов</span></button></div>
 <div class="panel"><div class="topline"><div><b>Банк заданий</b><div class="muted" id="bankNameLabel" style="font-size:14px">Загрузка банка…</div></div><span class="tag" id="bankCount">Загрузка…</span></div><p class="muted" style="margin-bottom:0">Это первая объединённая версия. Новые годы и варианты можно будет добавлять в тот же банк.</p></div><div class="panel"><div class="topline"><div><b>Мои результаты</b><div class="muted" style="font-size:14px">История твоих тестирований</div></div><div class="actions"><button class="secondary" onclick="openAttemptHistory()">История результатов</button><button class="secondary" onclick="openStudentStats()">Моя статистика</button><button class="secondary" onclick="openErrorBank()">Банк ошибок</button></div></div></div></section>
 <section id="teacherPanel" class="panel hidden"><div class="topline"><div><h2>Панель учителя</h2><p class="muted" style="margin:4px 0 0">Импорт экзаменационных вариантов в черновики банка.</p></div><button class="ghost" onclick="goHome()">← На главную</button></div><div style="margin-top:18px"><label for="teacherJsonFile">JSON-файлы вариантов (можно выбрать сразу несколько)</label><input id="teacherJsonFile" type="file" accept=".json,application/json" multiple style="display:block;width:100%;margin:7px 0 12px"><div class="muted" style="font-size:13px;margin:-4px 0 12px">Выдели несколько JSON-файлов через Ctrl или Shift. Каждый файл должен содержать один уже структурированный вариант: dataset, questions, ключи и тексты заданий. Черновые OCR-файлы пока не подходят.</div><div class="actions"><button class="secondary" type="button" onclick="previewTeacherImport()">Проверить выбранные файлы</button><button class="primary" id="teacherImportBtn" type="button" onclick="runTeacherImport()" disabled>Импортировать варианты</button></div><p id="teacherImportStatus" class="muted" role="status" aria-live="polite">Выбери один или несколько JSON-файлов и нажми «Проверить выбранные файлы».</p><div id="teacherImportPreview"></div></div></section>
-<section id="setup" class="panel hidden"><div class="topline"><h2 id="setupTitle">Настройка тренировки</h2><button class="ghost" onclick="goHome()">← Назад</button></div><div class="controls" style="margin-top:18px"><div class="field"><label>Количество вопросов</label><select id="count"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>38</option></select></div><div class="field"><label>Тема</label><select id="topic"><option value="all">Все темы</option></select></div><div class="field"><label>Часть</label><select id="part"><option value="all">А и Б</option><option value="A">Только А</option><option value="B">Только Б</option></select></div><div class="field hidden" id="teacherBankField"><label for="teacherBankSelect">Экзаменационный вариант (только учителю)</label><select id="teacherBankSelect"></select></div></div><p class="muted" id="setupNote" style="font-size:14px"></p><button class="primary" onclick="startConfigured()">Начать тренировку</button></section>
+<section id="setup" class="panel hidden"><div class="topline"><h2 id="setupTitle">Настройка тренировки</h2><button class="ghost" onclick="goHome()">← Назад</button></div><div class="controls" style="margin-top:18px"><div class="field"><label>Количество вопросов</label><select id="count"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>38</option></select></div><div class="field"><label>Тема</label><select id="topic"><option value="all">Все темы</option></select></div><div class="field"><label>Часть</label><select id="part"><option value="all">А и Б</option><option value="A">Только А</option><option value="B">Только Б</option></select></div><div class="field hidden" id="examBankField"><label for="teacherBankSelect">Номер варианта ЦТ</label><select id="teacherBankSelect" onchange="changeExamBank()"></select></div></div><p class="muted" id="setupNote" style="font-size:14px"></p><button class="primary" onclick="startConfigured()">Начать тренировку</button></section>
 <section id="quiz" class="quiz hidden"><div class="topline"><div><span class="tag" id="modeTag"></span><div class="muted" id="qCounter" style="margin-top:5px"></div></div><button class="ghost" onclick="finishAttempt()">Завершить</button></div><div class="progress"><div id="bar"></div></div><div class="stats"><span id="scoreLive">Верно: 0</span><span id="topicLabel"></span></div><div class="qtitle" id="question"></div><div class="details hidden" id="details"></div><img class="qimage hidden" id="qimage"><div id="answerArea"></div><div class="feedback hidden" id="feedback"></div><div class="actions"><button class="primary" id="checkBtn" onclick="checkAnswer()">Проверить</button><button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Следующий вопрос →</button></div></section>
 <section id="result" class="panel hidden"><div class="topline"><h2>Тренировка завершена!</h2><span class="tag">Результат</span></div><div style="font-size:42px;font-weight:800;color:var(--green);margin:14px 0" id="resultScore">0/0</div><p id="resultText" class="muted"></p><div class="actions"><button class="primary" onclick="goHome()">На главную</button><button class="secondary" onclick="repeatMode()">Повторить</button><button class="secondary" onclick="openAttemptHistory()">История результатов</button></div></section><section id="history" class="panel hidden"><div class="topline"><h2>История результатов</h2><button class="ghost" onclick="goHome()">← На главную</button></div><p id="historyMessage" class="muted">Загрузка истории…</p><div id="historyList"></div></section><section id="errorBank" class="panel hidden"><div class="topline"><h2>Банк ошибок</h2><button class="ghost" onclick="goHome()">← На главную</button></div><p id="errorBankMessage" class="muted">Загружаем неправильные ответы…</p><div id="errorBankList"></div><div class="actions"><button class="primary hidden" id="startErrorTestBtn" onclick="startErrorTest()">Пройти тест по ошибкам</button></div></section><section id="studentStats" class="panel hidden"><div class="topline"><h2>Моя статистика</h2><button class="ghost" onclick="goHome()">← На главную</button></div><p id="statsMessage" class="muted">Загрузка статистики…</p><div id="statsContent"></div></section><div class="footer">BioTest · Пилотная версия · Ключи части Б перенесены из таблицы ответов сборника</div></main>
 <script>
@@ -318,18 +318,32 @@ function setup(m){
   if(m==='random')$('setupNote').textContent='Случайная подборка: выбери количество вопросов, тему и часть (А, Б или обе).';
   if(m==='exam'&&currentUserRole==='teacher')$('setupNote').textContent='Учитель может выбрать опубликованный вариант или черновик. Черновики не отображаются ученикам.';
   $('count').value=m==='exam'?'38':m==='go'?'10':'15';$('count').disabled=m==='exam';$('part').value='all';
-  const bankField=$('teacherBankField');
-  bankField.classList.toggle('hidden',!(m==='exam'&&currentUserRole==='teacher'));
-  if(m==='exam'&&currentUserRole==='teacher'){
-    $('teacherBankSelect').innerHTML=availableBanks.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}${b.status==='draft'?' · черновик':''}</option>`).join('');
+  const bankField=$('examBankField');
+  bankField.classList.toggle('hidden',m!=='exam');
+  if(m==='exam'){
+    const visibleBanks=availableBanks.filter(b=>currentUserRole==='teacher'||b.status==='published');
+    $('teacherBankSelect').innerHTML=visibleBanks.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
     $('teacherBankSelect').value=activeBankId||'';
   }
   const topics=[...new Set(bank.map(q=>q.topic).filter(Boolean))].sort();
   $('topic').innerHTML='<option value="all">Все темы</option>'+topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
   $('topic').disabled=m==='exam';
 }
+async function changeExamBank(){
+  if(mode!=='exam')return;
+  const selectedBankId=$('teacherBankSelect').value;
+  if(!selectedBankId||selectedBankId===activeBankId)return;
+  const select=$('teacherBankSelect');
+  select.disabled=true;
+  try{
+    await loadQuestionsForBank(selectedBankId);
+  }catch(e){
+    alert('Не удалось загрузить выбранный вариант: '+(e.message||e));
+    select.value=activeBankId||'';
+  }finally{select.disabled=false;}
+}
 async function startConfigured(){
-  if(mode==='exam'&&currentUserRole==='teacher'){
+  if(mode==='exam'){
     const selectedBankId=$('teacherBankSelect').value;
     if(selectedBankId&&selectedBankId!==activeBankId){
       try{await loadQuestionsForBank(selectedBankId);}
